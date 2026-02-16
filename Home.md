@@ -1,4 +1,4 @@
-# Kleiber Wiki
+<img width="1024" height="1536" alt="ChatGPT Image Feb 16, 2026, 04_44_15 PM" src="https://github.com/user-attachments/assets/163bb072-cf86-4e1f-bafb-d0f6f9223126" /># Kleiber Wiki
 
 Welcome to the Kleiber plugin documentation. Kleiber provides opinionated agent team orchestration for Claude Code.
 
