@@ -15,6 +15,7 @@ Welcome to the Kleiber plugin documentation. Kleiber provides opinionated agent 
 - [[Hooks]] — The 5 quality hooks and how they work
 - [[Orchestration Skill]] — Model routing rules, quality gates, and error recovery
 - [[FAQ]] — Frequently asked questions
+- [[Case-Studies]] — Real-world projects built with Kleiber
 
 ## Key Concepts
 
