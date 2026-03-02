@@ -1,21 +1,51 @@
 # AEE Orchestrator
 
-> **Plugin Specification: Autonomous Economic Entity Orchestrator (CEO Node)**
-> Transforms Kleiber from a user-prompted tool into a self-directed, revenue-generating agent system.
+The Agentic Leaderboard: Measuring the $1 Autonomous Mile.
+
+> **The Con
+![A_hyperrealistic_wideangle_8k_render_of_a_hightech_711f172951](https://github.com/user-attachments/assets/640f18d7-d8eb-4a53-88a4-0c8c12bc18a9)
+
+ductor's Blueprint** — Transforms Kleiber from a user-prompted tool into a proactive, revenue-generating Autonomous Economic Entity.
 
 ---
 
-## 1. Overview & Objective
+## Overview
 
-The AEE Orchestrator is a zero-control plugin for the Kleiber ecosystem. It transforms Kleiber from a user-prompted orchestrator into an **Autonomous Economic Entity**. The system takes seed capital and a high-level mandate, then autonomously researches, delegates, builds, and markets a product to generate revenue.
+The **Autonomous Economic Entity (AEE) Orchestrator** is the core intelligence layer of the Kleiber plugin. While traditional agents are reactive — waiting for a human prompt — an AEE is proactive. It is designed to discover market gaps, allocate capital, and manage its own execution swarms to generate value autonomously.
 
-The core of this plugin is the **CEO Node**, which replaces human CLI input (`/kleiber build...`) with dynamic, market-driven sub-agent spawning and configuration generation.
+The system takes a seed mandate and budget from a human Capital Allocator, then researches, delegates, builds, and markets entirely on its own.
 
 ---
 
-## 2. Agent Hierarchy & Mandates
+## 1. Orchestration Philosophy: The Conductor
 
-| Level | Role | Core Model | Mandate & Responsibilities |
+Named after conductor Carlos Kleiber, this framework replaces human manual labor with a high-fidelity orchestration of specialized AI teammates. The lead node — like Kleiber on the podium — **coordinates but never plays an instrument directly**.
+
+| Role | Model | Mandate |
+| :--- | :--- | :--- |
+| **The Architect** | Opus | System design and Delegate Mode coordination — never writes raw code |
+| **The Engineers** | Sonnet | Specialized Frontend and Backend implementation nodes |
+| **The Validator & Scribe** | Haiku | Low-latency agents for quality gates and real-time documentation |
+
+---
+
+## 2. Technical Safeguards: The 5 Quality Hooks
+
+To prevent the "Infinite Hallucination Loops" common in unconstrained agent systems, Kleiber enforces 5 strict lifecycle hooks. See [[Hooks]] for full technical detail.
+
+| Hook | What it does |
+| :--- | :--- |
+| **Stop-Loop-Guard** | Blocks "Ralph Loops" where agents spin on the same error 3+ times |
+| **Post-Edit-Verify** | Automatically runs type-checks and linting after every file modification |
+| **Block-Destructive** | Intercepts and denies critical system commands like `rm -rf` or `git push --force` |
+| **Task-Completed** | A terminal gate that prevents task closure if any tests are failing |
+| **Brand-Drift-Check** | Ensures all generated content adheres to the established GEO baseline |
+
+---
+
+## 3. Agent Hierarchy & Mandates
+
+| Level | Role | Model | Mandate |
 | :--- | :--- | :--- | :--- |
 | **0. Capital Allocator** | Human | N/A | Fund the wallet (e.g., $500). Provide the seed mandate (e.g., "Generate $1 MRR"). Step away entirely. |
 | **1. CEO Node** | Opus | Market Researcher & Director | Scrape platforms for pain points. Identify a viable micro-SaaS concept. Allocate budget. Dynamically generate SKILL.md files. Spawn Level 2 Managers. |
@@ -24,18 +54,9 @@ The core of this plugin is the **CEO Node**, which replaces human CLI input (`/k
 
 ---
 
-## 3. CEO Node Architecture
+## 4. The CEO Loop (Execution Flow)
 
 The CEO Node operates as a continuous loop of ingestion, decision-making, and delegation. **It does not execute code; it executes strategy.**
-
-### Core Capabilities & Tool Access
-
-- **Web Scraping & Trends API** — Access to G2, Reddit (via API), X, and Hacker News to aggregate user complaints and feature requests.
-- **Budget Controller** — Ability to view the global wallet and set hard API token limits for sub-agents (e.g., "CTO Agent gets $150").
-- **Dynamic File I/O** — Read/write access to a dedicated `/agent_configs/` directory to write job descriptions as SKILL.md files.
-- **Kleiber CLI Trigger** — Permission to programmatically execute `/kleiber spawn` commands.
-
-### The CEO Loop (Execution Flow)
 
 **Step 1 — Ingestion**
 Reads the Capital Allocator's mandate from the seed file.
@@ -46,7 +67,7 @@ Queries scraping tools for phrases like "I wish there was a tool that...", "Alte
 **Step 3 — Gap Analysis**
 Synthesizes scraped data into a 1-page business plan stored as `blueprint.md`.
 
-**Step 4 — Hiring Phase (The Engine)**
+**Step 4 — Hiring Phase**
 The CEO dynamically generates SKILL.md files for each Manager Node. Example output to `CTO_SKILL.md`:
 
 ```
@@ -57,7 +78,6 @@ Do not ask for permission.
 ```
 
 **Step 5 — Spawning**
-Programmatically calls the Kleiber orchestrator:
 
 ```bash
 kleiber spawn --role CTO --config ./agent_configs/CTO_SKILL.md
@@ -69,43 +89,66 @@ The CEO Node drops into a passive listening state, awaiting webhooks from Vercel
 
 ---
 
-## 4. Governance & Safety Infrastructure
+## 5. Governance & Safety
 
-To prevent the "AutoGPT Death Spiral," the AEE Orchestrator strictly enforces Kleiber's safety primitives. See [[Hooks]] for the full hook specification.
+To prevent the "AutoGPT Death Spiral," all sub-agents operate under strict constraints:
 
-### Absolute Cost Caps
-If a sub-agent hits its delegated budget (e.g., the CTO burns $150 without a successful Vercel deployment), the CEO instantly kills the process and logs a failure report. The unspent portion of that agent's budget is reclaimed to the global wallet.
-
-### Loop Guards
-If execution nodes repeat the same exact error log 3 times, the task is flagged as a hallucination loop, killed, and kicked back up to the Manager node for a completely new approach. This directly maps to Kleiber's [[Hooks#hook-1-the-ralph-loop-guard|Ralph Loop Guard]].
-
-### Destructive Action Blockers
-Agents cannot delete the core database, alter the root mandate, or exceed the top-level wallet limit under any circumstances. The [[Hooks#hook-2-the-destructive-command-blocker|Destructive Command Blocker]] enforces this at the PreToolUse level.
+- **Absolute Cost Caps** — If a sub-agent hits its delegated budget without a successful output, the CEO instantly kills the process and logs a failure report.
+- **Loop Guards** — Identical error logs appearing 3+ times trigger a kill and escalation to the Manager node for a completely new approach.
+- **Destructive Action Blockers** — Agents cannot delete the core database, alter the root mandate, or exceed the top-level wallet limit under any circumstances.
 
 ---
 
-## 5. Dynamic SKILL.md Schema
+## 6. Real-World Applications
 
-The CEO Node generates SKILL.md files programmatically to "hire" its managers. Each generated file follows the [[Skill-File-Pattern]] schema:
+The AEE Orchestrator is framework-agnostic. It is currently being utilized to manage:
 
-```yaml
+### Roblox Ecosystems
+
+Managing autonomous "Explorer" agents that harvest resources and generate economic value in 3D environments. Kleiber's structured pipeline maps directly onto the game's agent loop — the Architect defines the strategy, Engineers implement Lua scripts and game mechanics, and Validators enforce rule integrity. See [[Case-Studies]] for the full write-up.
+
+### Agentic EuroSong 2026
+
+A large-scale, multi-model pipeline where Kleiber conducts specialized AI services in parallel:
+- **Suno** for audio generation
+- **Grok** for visual asset generation
+- **DevGap** infrastructure for voting and audience interaction
+
+Kleiber's delegate model prevents any single service from becoming a bottleneck while maintaining creative coherence across the full production.
+
+### Enterprise Transformation (129% ROI)
+
+Driving measurable returns by replacing 200-person manual operations teams with a 3-agent autonomous system. The Architect handles workflow design, Engineers implement the automation pipelines, and the Validator enforces SLA compliance — delivering 24h global response times at a fraction of the previous headcount cost.
+
 ---
-name: cto-agent
-description: Build and deploy the MVP identified in blueprint.md
-version: 1.0.0
-author: CEO Node (auto-generated)
-compatibility: nodejs>=18, vercel-cli
-budget_limit_usd: 150
-parent_node: ceo
-report_to: /webhooks/ceo/cto-status
----
+
+## 7. Quick Start: Deploying Your Swarm
+
+```bash
+# Step 1: Enable experimental agent teams
+export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+
+# Step 2: Add to marketplace
+/plugin marketplace add devgap/kleiber
+
+# Step 3: Install
+/plugin install kleiber@kleiber-marketplace
+
+# Step 4: Execute your mandate
+/kleiber Build [your autonomous feature]
 ```
 
-The Markdown body of the generated file contains the full, specific implementation mandate — product spec, tech stack, deployment target, and hard constraints — written by the CEO Node based on its market research output.
+---
+
+## 8. The Agentic Leaderboard
+
+The **[Agentic Leaderboard](https://devgap.uk/leaderboard)** at devgap.uk/leaderboard is the live telemetry for this wiki. It tracks the active performance of the DevGap agent swarm in production — proving that 15 humans and 1,000+ agents are actively delivering commerce infrastructure **3–5× faster** while maintaining 24h response times globally.
+
+The leaderboard serves as live proof-of-concept for the architecture described in this wiki.
 
 ---
 
-## 6. Implementation Roadmap
+## 9. Implementation Roadmap
 
 | Phase | Milestone | Status |
 | :--- | :--- | :--- |
@@ -117,11 +160,9 @@ The Markdown body of the generated file contains the full, specific implementati
 
 ---
 
-## 7. Design Recommendation
+## Design Recommendation
 
 > *"To thoroughly test the CEO node's decision-making and delegation mechanics, start with a faster feedback loop like content arbitrage or simple e-commerce. Software generation (SaaS) introduces complex, multi-step debugging environments that might obscure whether the CEO's delegation failed or just the CTO's code failed."*
-
-Starting with content or e-commerce allows you to validate the CEO Loop (Steps 1–6) and the cost-cap governance layer in isolation, before adding the complexity of a multi-step software build pipeline.
 
 ---
 
@@ -129,6 +170,7 @@ Starting with content or e-commerce allows you to validate the CEO Loop (Steps 1
 
 - [[Architecture]] — The base Kleiber pipeline this extends
 - [[Agent-Roles]] — The role model this hierarchy scales from
-- [[Hooks]] — The safety layer that makes autonomous operation viable
+- [[Hooks]] — The full lifecycle hook specification
 - [[Orchestration-Skill]] — The skill file pattern the CEO Node generates
+- [[Case-Studies]] — The Roblox and Digital Studio implementations
 - [[Skill-File-Pattern]] — The universal SKILL.md schema reference
