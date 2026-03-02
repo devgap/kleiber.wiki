@@ -10,6 +10,7 @@
 - [Orchestration Skill](Orchestration-Skill)
 - [FAQ](FAQ)
 - [Case Studies](Case-Studies)
+- [Skill File Pattern](Skill-File-Pattern)
 ---
 ### Links
 - [GitHub Repository](https://github.com/devgap/kleiber)
