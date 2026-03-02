@@ -9,6 +9,7 @@
 - [Hooks](Hooks)
 - [Orchestration Skill](Orchestration-Skill)
 - [FAQ](FAQ)
+- [Case Studies](Case-Studies)
 ---
 ### Links
 - [GitHub Repository](https://github.com/devgap/kleiber)
