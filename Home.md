@@ -16,6 +16,7 @@ Welcome to the Kleiber plugin documentation. Kleiber provides opinionated agent 
 - [[Orchestration Skill]] — Model routing rules, quality gates, and error recovery
 - [[FAQ]] — Frequently asked questions
 - [[Case-Studies]] — Real-world projects built with Kleiber
+- [[Skill-File-Pattern]] — The universal SKILL.md structure and LLM-specific syntax guide
 
 ## Key Concepts
 
