@@ -11,6 +11,7 @@
 - [FAQ](FAQ)
 - [Case Studies](Case-Studies)
 - [Skill File Pattern](Skill-File-Pattern)
+- [AEE Orchestrator](AEE-Orchestrator)
 ---
 ### Links
 - [GitHub Repository](https://github.com/devgap/kleiber)
