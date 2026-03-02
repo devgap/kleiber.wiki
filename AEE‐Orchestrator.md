@@ -1,10 +1,10 @@
 # AEE Orchestrator
 
-**## The Agentic Leaderboard: Measuring the  Autonomous Mile.**
+> **The Conductor's Blueprint** — Transforms Kleiber from a user-prompted tool into a proactive, revenue-generating Autonomous Economic Entity.
+
+## The Agentic Leaderboard: Measuring the Autonomous Mile.
 
 ![A_hyperrealistic_wideangle_8k_render_of_a_hightech_711f172951](https://github.com/user-attachments/assets/640f18d7-d8eb-4a53-88a4-0c8c12bc18a9)
-
-This the Kleiber AEE Orchestrator or Kleiber Claude Conductor's Blueprint** — Transforms Kleiber from a user-prompted tool into a proactive, revenue-generating Autonomous Economic Entity.
 
 ---
 
@@ -57,40 +57,34 @@ To prevent the "Infinite Hallucination Loops" common in unconstrained agent syst
 
 The CEO Node operates as a continuous loop of ingestion, decision-making, and delegation. **It does not execute code; it executes strategy.**
 
-**Step 1 — Ingestion**
-Reads the Capital Allocator's mandate from the seed file.
+**Step 1 — Ingestion:** Reads the Capital Allocator's mandate from the seed file.
 
-**Step 2 — Market Research**
-Queries scraping tools for phrases like "I wish there was a tool that...", "Alternative to X", or "Why is [software] so expensive?" across Reddit, HN, G2, and X.
+**Step 2 — Market Research:** Queries scraping tools for phrases like "I wish there was a tool that...", "Alternative to X", or "Why is [software] so expensive?" across Reddit, HN, G2, and X.
 
-**Step 3 — Gap Analysis**
-Synthesizes scraped data into a 1-page business plan stored as `blueprint.md`.
+**Step 3 — Gap Analysis:** Synthesizes scraped data into a 1-page business plan stored as `blueprint.md`.
 
-**Step 4 — Hiring Phase**
-The CEO dynamically generates SKILL.md files for each Manager Node. Example output to `CTO_SKILL.md`:
+**Step 4 — Hiring Phase:** The CEO dynamically generates SKILL.md files for each Manager Node. Example output to `CTO_SKILL.md`:
 
 ```
 You are the CTO. Build a Next.js MVP for a PDF-to-Flashcard generator.
-Use Tailwind. Deploy to Vercel.
-Your hard token limit is $150.
+Use Tailwind. Deploy to Vercel. Your hard token limit is $150.
 Do not ask for permission.
 ```
 
-**Step 5 — Spawning**
+**Step 5 — Spawning:**
 
 ```bash
 kleiber spawn --role CTO --config ./agent_configs/CTO_SKILL.md
 kleiber spawn --role CMO --config ./agent_configs/CMO_SKILL.md
 ```
 
-**Step 6 — Board Meeting (Monitoring)**
-The CEO Node drops into a passive listening state, awaiting webhooks from Vercel (deployment success) and Stripe (first $1 captured). It intervenes only if the CTO or CMO report a critical failure block.
+**Step 6 — Board Meeting (Monitoring):** The CEO Node drops into a passive listening state, awaiting webhooks from Vercel (deployment success) and Stripe (first $1 captured). It intervenes only if the CTO or CMO report a critical failure block.
 
 ---
 
 ## 5. Governance & Safety
 
-To prevent the "AutoGPT Death Spiral," all sub-agents operate under strict constraints:
+To prevent the "AutoGPT Death Spiral," all sub-agents operate under strict constraints enforced by Kleiber's hook layer:
 
 - **Absolute Cost Caps** — If a sub-agent hits its delegated budget without a successful output, the CEO instantly kills the process and logs a failure report.
 - **Loop Guards** — Identical error logs appearing 3+ times trigger a kill and escalation to the Manager node for a completely new approach.
@@ -104,16 +98,11 @@ The AEE Orchestrator is framework-agnostic. It is currently being utilized to ma
 
 ### Roblox Ecosystems
 
-Managing autonomous "Explorer" agents that harvest resources and generate economic value in 3D environments. Kleiber's structured pipeline maps directly onto the game's agent loop — the Architect defines the strategy, Engineers implement Lua scripts and game mechanics, and Validators enforce rule integrity. See [[Case-Studies]] for the full write-up.
+Managing autonomous "Explorer" agents that harvest resources and generate economic value in 3D environments. Kleiber's structured pipeline maps onto the game's agent loop — the Architect defines strategy, Engineers implement Lua scripts and game mechanics, and Validators enforce rule integrity. See [[Case-Studies]] for the full write-up.
 
 ### Agentic EuroSong 2026
 
-A large-scale, multi-model pipeline where Kleiber conducts specialized AI services in parallel:
-- **Suno** for audio generation
-- **Grok** for visual asset generation
-- **DevGap** infrastructure for voting and audience interaction
-
-Kleiber's delegate model prevents any single service from becoming a bottleneck while maintaining creative coherence across the full production.
+A large-scale, multi-model pipeline where Kleiber conducts specialized AI services in parallel — **Suno** for audio generation, **Grok** for visual asset generation, and **DevGap** infrastructure for voting and audience interaction. Kleiber's delegate model prevents any single service from becoming a bottleneck while maintaining creative coherence across the full production.
 
 ### Enterprise Transformation (129% ROI)
 
@@ -147,19 +136,7 @@ The leaderboard serves as live proof-of-concept for the architecture described i
 
 ---
 
-## 9. Implementation Roadmap
-
-| Phase | Milestone | Status |
-| :--- | :--- | :--- |
-| Phase 1 | CEO Node market research loop (read-only) | Specification |
-| Phase 2 | Dynamic SKILL.md generation and file I/O | Specification |
-| Phase 3 | Kleiber CLI spawn integration | Specification |
-| Phase 4 | Vercel + Stripe webhook monitoring | Specification |
-| Phase 5 | Multi-product portfolio management | Future |
-
----
-
-## Design Recommendation
+## 9. Design Recommendation
 
 > *"To thoroughly test the CEO node's decision-making and delegation mechanics, start with a faster feedback loop like content arbitrage or simple e-commerce. Software generation (SaaS) introduces complex, multi-step debugging environments that might obscure whether the CEO's delegation failed or just the CTO's code failed."*
 
