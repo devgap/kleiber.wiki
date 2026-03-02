@@ -17,6 +17,7 @@ Welcome to the Kleiber plugin documentation. Kleiber provides opinionated agent 
 - [[FAQ]] — Frequently asked questions
 - [[Case-Studies]] — Real-world projects built with Kleiber
 - [[Skill-File-Pattern]] — The universal SKILL.md structure and LLM-specific syntax guide
+- [[AEE-Orchestrator]] — Plugin spec: autonomous revenue-generating CEO Node
 
 ## Key Concepts
 
