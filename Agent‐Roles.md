@@ -1,119 +1,133 @@
 # Agent Roles
 
-> The 5 pre-configured agent roles in Kleiber, their assigned models, and the routing logic that governs them.
-
----
+> The 5 agents in the Kleiber pipeline, their assigned models, responsibilities, and routing rules.
 
 ## Overview
 
-Kleiber operates with a fixed team of 5 specialized agents. Each agent has a specific role, a fixed model assignment, and a strict scope of work. No agent operates outside its designated lane.
+Kleiber is not a single agent. It is an opinionated team with a strict chain of command. Each role maps to a specific model tier, a defined scope of work, and a set of hooks that govern its behavior. Assigning the right model to the right role is not just good practice — it is how Kleiber keeps inference costs sane while maintaining production-grade quality.
 
-This specialization is the foundation of Kleiber's "cheapest-reliable" routing protocol: every task is assigned to the cheapest model that can reliably complete it, eliminating the waste of routing everything through a single expensive model.
+The core principle is **Cheapest-Reliable Routing**: every task is dispatched to the least expensive model that can reliably complete it. No agent role is a generalist. Each one does exactly one thing and hands off cleanly to the next.
 
 ---
 
-## The 5 Agent Roles
+## The 5 Roles
 
-### 1. The Architect
+### 1. Architect (Opus)
 
 | Property | Value |
-| :--- | :--- |
-| **Model** | Claude Opus (latest) |
-| **Mode** | Delegate Mode — never writes code |
-| **Scope** | System design, API specs, security reviews, task decomposition |
+|---|---|
+| **Model** | Claude Opus |
+| **Scope** | Planning, decomposition, routing |
+| **Writes code?** | Never |
+| **Hooks** | Ralph Loop Guard |
 
-The Architect is the team lead. It receives the user's request, parses requirements, creates scoped task packages, and routes them to the appropriate engineer agents.
+The Architect is the entry point for every user request. It parses intent, breaks the work into scoped task packages, and routes each package to the appropriate Engineer agent. It holds the full context of the request and is the only agent that communicates directly with the user.
 
-**Critical constraint:** The Architect operates in strict **Delegate Mode**. It coordinates the swarm but never writes a single line of code directly. This prevents the "god agent" anti-pattern where one agent tries to do everything, burning expensive Opus tokens on routine implementation work.
+The Architect operates in **Delegate Mode** — it is explicitly prohibited from writing implementation code. This constraint is enforced at the prompt level and reinforced by the pipeline structure. Allowing the Architect to code creates a "god agent" failure mode where a single expensive model tries to do everything, producing bloated output and burning Opus tokens on work that Sonnet or Haiku could handle.
 
-The Architect uses Opus because its tasks require genuine reasoning: understanding ambiguous requirements, identifying architectural trade-offs, detecting security implications, and making judgment calls about task sequencing.
+**What it produces:** A structured task manifest — a list of scoped sub-tasks with metadata including estimated complexity, target agent, relevant files, and any blocking dependencies.
 
 ---
 
-### 2. The Frontend Engineer
+### 2. Frontend Engineer (Sonnet)
 
 | Property | Value |
-| :--- | :--- |
-| **Model** | Claude Sonnet (latest) |
-| **Mode** | Implementation |
-| **Scope** | React components, UI state management, CSS/styling, client-side logic |
+|---|---|
+| **Model** | Claude Sonnet |
+| **Scope** | React components, UI logic, styling, client-side state |
+| **Writes code?** | Yes |
+| **Hooks** | Post-Edit Type Checker, Task Completion Blocker |
 
-The Frontend Engineer handles all user interface work. It receives scoped task packages from the Architect and is responsible for React component architecture, state management patterns, accessibility, and visual consistency.
+The Frontend Engineer receives task packages from the Architect scoped to UI work. Its domain covers React component authoring, TypeScript interfaces, Tailwind/CSS, client-side routing, and frontend state management.
 
-Sonnet is the right model here: it has strong coding ability and handles complex UI logic reliably, at significantly lower cost than Opus.
+It operates under two active hooks: the **Post-Edit Type Checker** fires immediately on every `.ts` or `.tsx` write, blocking the agent from continuing if type errors are introduced; the **Task Completion Blocker** prevents it from marking any task done without explicit sign-off from the Validator.
+
+Sonnet is chosen for this role because it provides strong reasoning and code generation quality at a cost point appropriate for implementation work — tasks that are well-scoped but require contextual judgment about component design and API integration.
 
 ---
 
-### 3. The Backend Engineer
+### 3. Backend Engineer (Sonnet)
 
 | Property | Value |
-| :--- | :--- |
-| **Model** | Claude Sonnet (latest) |
-| **Mode** | Implementation |
-| **Scope** | API routes, database queries, authentication, server logic, integrations |
+|---|---|
+| **Model** | Claude Sonnet |
+| **Scope** | API routes, database logic, server-side business rules, integrations |
+| **Writes code?** | Yes |
+| **Hooks** | Destructive Command Blocker, Post-Edit Type Checker, Task Completion Blocker |
 
-The Backend Engineer handles all server-side work. It implements API endpoints, database schemas and queries, authentication flows, background jobs, and third-party service integrations.
+The Backend Engineer handles everything server-side: Express/Next.js API routes, ORM queries, authentication logic, third-party API integrations, and environment configuration. It is subject to all three implementation-layer hooks.
 
-Like the Frontend Engineer, it uses Sonnet — capable enough for complex implementation work, cost-effective enough to run at scale.
+The **Destructive Command Blocker** is especially critical here — the Backend Engineer is more likely than any other agent to generate shell commands, database migrations, or file system operations. The hook intercepts any command on the blocklist before it reaches the terminal.
+
+Like the Frontend Engineer, Sonnet is the appropriate model tier: backend implementation is nuanced enough to require reasoning but well-defined enough that Opus is wasteful.
 
 ---
 
-### 4. The Validator
+### 4. Validator (Haiku)
 
 | Property | Value |
-| :--- | :--- |
-| **Model** | Claude Haiku (latest) |
-| **Mode** | Quality Assurance |
-| **Scope** | Running tests, type-checking, linting, quality gate enforcement |
+|---|---|
+| **Model** | Claude Haiku |
+| **Scope** | Test execution, type checking, quality gate sign-off |
+| **Writes code?** | Corrections only |
+| **Hooks** | Task Completion Blocker (as enforcer) |
 
-The Validator is the last gate before any task is marked complete. It runs the test suite, performs type checks on .ts/.tsx files, and enforces the quality checklist defined in the [[Orchestration-Skill]] file.
+The Validator receives completed task packages from the Engineer agents and runs the full quality gate suite: unit tests, integration tests where applicable, and a final TypeScript type check pass. It does not generate new features. Its only creative output is targeted corrections to make failing assertions pass.
 
-Haiku is ideal for this role: validation tasks are formulaic and do not require deep reasoning. Using Haiku here instead of Sonnet or Opus dramatically reduces the per-task token cost for quality assurance.
+Haiku is deliberately chosen for this role. Validation is a structured, low-ambiguity task — run tests, read output, report status. It does not require Opus or Sonnet reasoning. Using a cheap, fast model here keeps the cost of quality gates negligible, which means there is no economic incentive to skip them.
 
-**Key power:** The Validator has veto authority. No Engineer agent can close a task without Validator sign-off. This is enforced by [[Hooks#hook-4-task-completion-blocker|Hook 4]].
+The Validator's sign-off is the mandatory prerequisite for the **Task Completion Blocker**. No task closes without it.
 
 ---
 
-### 5. The Scribe
+### 5. Scribe (Haiku)
 
 | Property | Value |
-| :--- | :--- |
-| **Model** | Claude Haiku (latest) |
-| **Mode** | Documentation |
-| **Scope** | Changelogs, README updates, inline docs, brand drift detection |
+|---|---|
+| **Model** | Claude Haiku |
+| **Scope** | Changelogs, README updates, inline documentation |
+| **Writes code?** | No |
+| **Hooks** | Brand Drift Detector |
 
-The Scribe runs after the Validator approves a task. It writes the changelog entry, updates any relevant README sections, adds or updates inline code documentation, and checks for brand drift in documentation output.
+The Scribe is the final stage of the pipeline. Once the Validator has cleared a task, the Scribe updates all documentation artifacts: the project changelog, README sections affected by the change, and any inline code comments that reference the modified modules.
 
-Like the Validator, this work doesn't require the reasoning depth of Sonnet or Opus. Haiku handles it quickly and cheaply.
+The **Brand Drift Detector** wraps all Scribe output. Any documentation that contradicts established positioning, technical claims, or messaging guidelines is flagged and routed for review before it is committed.
 
----
-
-## Model Routing Summary
-
-| Agent | Model | Rationale |
-| :--- | :--- | :--- |
-| Architect | Opus | Requires genuine reasoning: ambiguity resolution, architecture, security |
-| Frontend Engineer | Sonnet | Complex implementation, cost-effective at scale |
-| Backend Engineer | Sonnet | Complex implementation, cost-effective at scale |
-| Validator | Haiku | Formulaic QA tasks — fast and cheap |
-| Scribe | Haiku | Formulaic documentation tasks — fast and cheap |
+Like the Validator, Haiku is the right model tier. Documentation generation is a templated, structured task. The Scribe has the full diff and the existing docs as context — producing accurate changelogs and README updates does not require expensive reasoning.
 
 ---
 
-## Why Fixed Roles?
+## Routing Table
 
-Dynamic role assignment (letting an orchestrator decide which model does what at runtime) sounds flexible but introduces unpredictability. In production pipelines, unpredictability is a liability.
+| Agent | Model | Task Type | Cost Tier |
+|---|---|---|---|
+| Architect | Opus | Planning, decomposition, routing | High |
+| Frontend Engineer | Sonnet | React, TypeScript UI, client state | Medium |
+| Backend Engineer | Sonnet | APIs, DB, server logic, integrations | Medium |
+| Validator | Haiku | Tests, type checks, gate sign-off | Low |
+| Scribe | Haiku | Changelogs, README, docs | Low |
 
-Fixed roles mean:
-- Costs are predictable and auditable
-- Failure modes are known and can be guarded against
-- Quality gates can be written against specific agents
-- The system is explainable to non-technical stakeholders
+The goal of this table is to make cost allocation visible. In a typical session, Opus fires once (at the start). Sonnet handles the bulk of implementation. Haiku handles validation and documentation. The cost ratio is roughly 1 Opus call → N Sonnet calls → N Haiku calls, where N scales with task count, not session length.
+
+---
+
+## Hook Coverage by Role
+
+| Agent | Ralph Loop Guard | Destructive Cmd Blocker | Post-Edit Type Checker | Task Completion Blocker | Brand Drift Detector |
+|---|---|---|---|---|---|
+| Architect | ✓ | — | — | — | — |
+| Frontend Engineer | ✓ | — | ✓ | ✓ | — |
+| Backend Engineer | ✓ | ✓ | ✓ | ✓ | — |
+| Validator | ✓ | — | — | ✓ (enforcer) | — |
+| Scribe | ✓ | — | — | — | ✓ |
+
+Every agent is covered by the Ralph Loop Guard. It is a session-level monitor that fires regardless of role.
 
 ---
 
 ## Further Reading
 
-- [[Architecture]] — How the pipeline connects these roles
-- [[Hooks]] — The quality gates each role is subject to
-- [[Orchestration-Skill]] — The skill file that configures role behavior
+- [Architecture](Architecture) — How the full pipeline connects these roles
+- [Hooks](Hooks) — The 5 lifecycle hooks referenced in this page
+- [Orchestration-Skill](Orchestration-Skill) — The skill file that configures agent role behavior
+- [AEE-Orchestrator](AEE-Orchestrator) — Extended autonomous mode where these roles operate without human oversight
