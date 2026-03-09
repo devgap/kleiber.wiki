@@ -1,6 +1,12 @@
 # Architecture
 
-> How Kleiber orchestrates agent teams inside Claude Code.
+> How Kleiber orchestrates agent teams inside Claude CODE
+![Create_image_kleiber_is_built_on_a_single_foundati_delpmaspu](https://github.com/user-attachments/assets/f6ffc4e0-24b0-47de-8bfd-919fae094396)
+![Create_image_kleiber_is_built_on_a_single_foundati_delpmaspu](https://github.com/user-attachments/assets/f6ffc4e0-24b0-47de-8bfd-919fae094396)
+![Uploading Create_image_kleiber_is_built_on_a_single_foundati_delpmaspu.png…]()
+![Uploading Create_image_kleiber_is_built_on_a_single_foundati_delpmaspu.png…]()
+
+ode
 
 ---
 
