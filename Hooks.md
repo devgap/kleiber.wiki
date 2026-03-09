@@ -1,6 +1,7 @@
 # Hooks Kleiber Claude Code
 
-> The 5 lifecycle hooks that enforce quality gates across the Kleiber agent pipeline.
+### > The 5 lifecycle hooks that enforce quality gates across the Kleiber agent pipeline.
+
 ![Create_image_ooksthe_5_lifecycle_hooks_that_enforc_delpmaspu](https://github.com/user-attachments/assets/338d0395-678b-4212-83e3-f952b8cd54b8)
 
 ---
