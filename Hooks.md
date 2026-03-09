@@ -15,6 +15,8 @@ These hooks are the enforcement layer that makes Kleiber production-ready.
 ---
 
 ## Hook 1: The Ralph Loop Guard
+![Hook_1_the_ralph_wiggum_simpson_loop_guardtype_pre_e81847f435](https://github.com/user-attachments/assets/96ef42c4-bfe4-4b0f-9549-a1cbd6c2d39a)
+
 
 **Type:** PreToolUse / Session Monitor
 **Trigger:** Any tool call by any agent
