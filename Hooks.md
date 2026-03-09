@@ -1,7 +1,8 @@
 # Hooks
 
 > The 5 lifecycle hooks that enforce quality gates across the Kleiber agent pipeline.
-![Less_text_just_let_the_visual_speak_for_itself_66a886564f](https://github.com/user-attachments/assets/501855ee-8f32-48f2-8232-4c6202ab512b)
+![Uploading Create_image_ooksthe_5_lifecycle_hooks_that_enforc_delpmaspu.png…]()
+
 
 ---
 
