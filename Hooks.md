@@ -1,12 +1,11 @@
-# Hooks
+# Hooks Kleiber Claude Code
 
 > The 5 lifecycle hooks that enforce quality gates across the Kleiber agent pipeline.
-![Uploading Create_image_ooksthe_5_lifecycle_hooks_that_enforc_delpmaspu.png…]()
-
+![Create_image_ooksthe_5_lifecycle_hooks_that_enforc_delpmaspu](https://github.com/user-attachments/assets/338d0395-678b-4212-83e3-f952b8cd54b8)
 
 ---
 
-## Overview
+## ## Overview
 
 Autonomy is great until an agent breaks production. Kleiber wraps the Claude Code environment in **5 strict lifecycle hooks** that act as enterprise-grade quality gates. Each hook fires at a specific point in the pipeline and can block, redirect, or halt execution.
 
