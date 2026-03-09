@@ -1,152 +1,156 @@
 # AEE Orchestrator
 
-> **The Conductor's Blueprint** — Transforms Kleiber from a user-prompted tool into a proactive, revenue-generating Autonomous Economic Entity.
-
-## The Agentic Leaderboard: Measuring the Autonomous Mile.
-
-![A_hyperrealistic_wideangle_8k_render_of_a_hightech_711f172951](https://github.com/user-attachments/assets/640f18d7-d8eb-4a53-88a4-0c8c12bc18a9)
-
----
+> Kleiber's autonomous execution extension — a CEO Node architecture for running multi-agent pipelines without human oversight.
 
 ## Overview
 
-The **Autonomous Economic Entity (AEE) Orchestrator** is the core intelligence layer of the Kleiber plugin. While traditional agents are reactive — waiting for a human prompt — an AEE is proactive. It is designed to discover market gaps, allocate capital, and manage its own execution swarms to generate value autonomously.
+The standard Kleiber pipeline is interactive: the Architect receives a request, decomposes it, delegates to Engineers, and surfaces results for human review at each milestone. This works well for session-based development where a human is present.
 
-The system takes a seed mandate and budget from a human Capital Allocator, then researches, delegates, builds, and markets entirely on its own.
+The **AEE Orchestrator** (Autonomous Execution Environment) is the extension that removes that assumption. It is designed for long-running, unattended pipelines — background builds, scheduled refactors, overnight migrations — where a human will not be watching every step. The AEE Orchestrator introduces a CEO Node that coordinates the full Kleiber agent team autonomously, from task intake through delivery, without requiring a human in the loop at intermediate stages.
 
----
-
-## 1. Orchestration Philosophy: The Conductor
-
-Named after conductor Carlos Kleiber, this framework replaces human manual labor with a high-fidelity orchestration of specialized AI teammates. The lead node — like Kleiber on the podium — **coordinates but never plays an instrument directly**.
-
-| Role | Model | Mandate |
-| :--- | :--- | :--- |
-| **The Architect** | Opus | System design and Delegate Mode coordination — never writes raw code |
-| **The Engineers** | Sonnet | Specialized Frontend and Backend implementation nodes |
-| **The Validator & Scribe** | Haiku | Low-latency agents for quality gates and real-time documentation |
+The tradeoff is explicit: more autonomy means the hook layer becomes the only safety boundary. This page documents the architecture, the safety model, and when (and when not) to use it.
 
 ---
 
-## 2. Technical Safeguards: The 5 Quality Hooks
+## CEO Node Architecture
 
-To prevent the "Infinite Hallucination Loops" common in unconstrained agent systems, Kleiber enforces 5 strict lifecycle hooks. See [[Hooks]] for full technical detail.
-
-| Hook | What it does |
-| :--- | :--- |
-| **Stop-Loop-Guard** | Blocks "Ralph Loops" where agents spin on the same error 3+ times |
-| **Post-Edit-Verify** | Automatically runs type-checks and linting after every file modification |
-| **Block-Destructive** | Intercepts and denies critical system commands like `rm -rf` or `git push --force` |
-| **Task-Completed** | A terminal gate that prevents task closure if any tests are failing |
-| **Brand-Drift-Check** | Ensures all generated content adheres to the established GEO baseline |
-
----
-
-## 3. Agent Hierarchy & Mandates
-
-| Level | Role | Model | Mandate |
-| :--- | :--- | :--- | :--- |
-| **0. Capital Allocator** | Human | N/A | Fund the wallet (e.g., $500). Provide the seed mandate (e.g., "Generate $1 MRR"). Step away entirely. |
-| **1. CEO Node** | Opus | Market Researcher & Director | Scrape platforms for pain points. Identify a viable micro-SaaS concept. Allocate budget. Dynamically generate SKILL.md files. Spawn Level 2 Managers. |
-| **2. Manager Nodes** | Sonnet | CTO & CMO | Parse SKILL.md. CTO triggers Kleiber to build and deploy Next.js/Vercel apps. CMO triggers Kleiber to generate SEO/Reddit content and Stripe links. |
-| **3. Execution Nodes** | Haiku / Sonnet | Coders & Marketers | Write specific scripts, debug errors, author marketing copy, and execute API calls. |
-
----
-
-## 4. The CEO Loop (Execution Flow)
-
-The CEO Node operates as a continuous loop of ingestion, decision-making, and delegation. **It does not execute code; it executes strategy.**
-
-**Step 1 — Ingestion:** Reads the Capital Allocator's mandate from the seed file.
-
-**Step 2 — Market Research:** Queries scraping tools for phrases like "I wish there was a tool that...", "Alternative to X", or "Why is [software] so expensive?" across Reddit, HN, G2, and X.
-
-**Step 3 — Gap Analysis:** Synthesizes scraped data into a 1-page business plan stored as `blueprint.md`.
-
-**Step 4 — Hiring Phase:** The CEO dynamically generates SKILL.md files for each Manager Node. Example output to `CTO_SKILL.md`:
+In the standard pipeline, the human acts as the implicit orchestrator — they issue requests, review outputs, and decide when to proceed. The AEE Orchestrator replaces this role with a **CEO Node**: a persistent Opus-class agent that holds session state, manages task queues, coordinates sub-agents, and handles exception routing without surfacing every decision to a human.
 
 ```
-You are the CTO. Build a Next.js MVP for a PDF-to-Flashcard generator.
-Use Tailwind. Deploy to Vercel. Your hard token limit is $150.
-Do not ask for permission.
+Scheduled Trigger / API Call / Event
+              │
+              ▼
+┌─────────────────────────────────────────────┐
+│              CEO Node (Opus)                │
+│  • Maintains task queue                     │
+│  • Tracks session state                     │
+│  • Routes work to sub-agents                │
+│  • Handles exceptions and retries           │
+│  • Escalates only when hooks force halt     │
+└──────────────────┬──────────────────────────┘
+                   │
+       ┌───────────┼───────────┐
+       ▼           ▼           ▼
+  ┌─────────┐ ┌─────────┐ ┌─────────┐
+  │Frontend │ │Backend  │ │Validator│
+  │Engineer │ │Engineer │ │ (Haiku) │
+  │(Sonnet) │ │(Sonnet) │ │         │
+  └────┬────┘ └────┬────┘ └────┬────┘
+       └───────────┴───────────┘
+                   │
+                   ▼
+            ┌─────────┐
+            │ Scribe  │
+            │ (Haiku) │
+            └─────────┘
 ```
 
-**Step 5 — Spawning:**
+The CEO Node is not a new agent role — it is the Architect agent operating in a persistent, queue-driven mode rather than request-response mode. The same Cheapest-Reliable Routing rules apply. The same hooks fire. What changes is the session lifecycle: instead of ending when the human closes Claude Code, the session continues until the task queue is empty or a hook forces a halt.
 
-```bash
-kleiber spawn --role CTO --config ./agent_configs/CTO_SKILL.md
-kleiber spawn --role CMO --config ./agent_configs/CMO_SKILL.md
+---
+
+## What Changes in Autonomous Mode
+
+### Task Intake
+
+In standard mode, the user types a request. In AEE mode, the CEO Node accepts work from three sources:
+
+- **Scheduled triggers** — cron-style tasks defined in the skill file (e.g., "run dependency audit every Monday")
+- **API calls** — a lightweight webhook endpoint that queues tasks programmatically
+- **Event hooks** — pipeline events that auto-queue follow-on work (e.g., a failing test automatically queues a debugging task)
+
+### Exception Handling
+
+In standard mode, the human decides what to do when something goes wrong. In AEE mode, the CEO Node handles exceptions according to a decision tree defined in the skill file:
+
+| Condition | CEO Node Action |
+|---|---|
+| Ralph Loop triggered | Halt sub-agent, log error, skip task, continue queue |
+| Destructive command blocked | Log block, flag task for human review, continue queue |
+| Type check fails | Return error to Engineer, retry up to configured limit |
+| Validator withholds sign-off | Retry once, then flag task, continue queue |
+| Brand drift detected | Route to Scribe for correction, re-run drift check |
+| Unhandled exception | Halt full session, escalate to human |
+
+The goal is to keep the queue moving on recoverable errors while escalating only genuinely unrecoverable situations. An unhandled exception — anything not covered by the hook layer — is the one condition that always surfaces to the human.
+
+### Human Escalation
+
+The CEO Node escalates to a human in exactly two cases:
+
+1. **A hook forces a halt** — the Ralph Loop Guard halts execution and flags a task. The CEO Node logs this, pauses that task, and continues the rest of the queue. At session end (or at a configured check-in interval), it delivers a summary of all flagged items.
+2. **An unhandled exception occurs** — anything outside the hook coverage model triggers an immediate session halt and notification.
+
+Everything else is handled autonomously. The design principle is: **the CEO Node should never need to ask a human for something the hooks already cover.**
+
+---
+
+## Safety Model
+
+The AEE Orchestrator's safety model is entirely hook-dependent. In standard mode, the human provides a backstop — if the pipeline produces something wrong, the human catches it before it ships. In AEE mode, that backstop is gone. The hooks are the only line of defense.
+
+This has two practical implications:
+
+**1. Hooks cannot be disabled in AEE mode.**
+The Ralph Loop Guard and Destructive Command Blocker are mandatory in any AEE session. The skill file validator will refuse to start an AEE session if either is disabled. The other three hooks are strongly recommended but can be disabled with an explicit override flag and a justification comment in the skill file.
+
+**2. Quality gate thresholds should be tightened.**
+In a human-supervised session, a Validator that misses a type error is inconvenient — the human will catch it. In an unattended session, that miss propagates into the next task, and the next, until the queue is done and the human discovers a pile of cascading failures. The recommended AEE skill file configuration sets `Task Completion Blocker` to `requires: both` (Validator sign-off AND tests pass) and reduces the Ralph Loop threshold from 3 to 2.
+
+---
+
+## AEE Skill File Configuration
+
+AEE sessions use the same `orchestration.md` skill file format with one additional section:
+
+```markdown
+## AEE Configuration
+
+mode: autonomous
+check-in-interval: 4h
+escalation-email: team@example.com
+
+scheduled-tasks:
+  - name: Dependency Audit
+    cron: "0 9 * * 1"
+    prompt: "Run npm audit. For each high-severity vulnerability, open a task to update the affected package."
+
+  - name: Type Coverage Report
+    cron: "0 8 * * *"
+    prompt: "Run tsc --noEmit and report any new type errors introduced since yesterday's last commit."
 ```
 
-**Step 6 — Board Meeting (Monitoring):** The CEO Node drops into a passive listening state, awaiting webhooks from Vercel (deployment success) and Stripe (first $1 captured). It intervenes only if the CTO or CMO report a critical failure block.
+**`mode`** — set to `autonomous` to enable AEE. Any other value runs standard interactive mode.
+
+**`check-in-interval`** — how often the CEO Node sends a progress summary (even if no escalation is needed). Keeps humans informed without requiring their presence.
+
+**`escalation-email`** — where the CEO Node sends halt notifications and end-of-session summaries.
+
+**`scheduled-tasks`** — cron-scheduled prompts the CEO Node processes autonomously. Each task is a natural-language prompt that the Architect decomposes and routes as normal.
 
 ---
 
-## 5. Governance & Safety
+## When to Use AEE Mode
 
-To prevent the "AutoGPT Death Spiral," all sub-agents operate under strict constraints enforced by Kleiber's hook layer:
+AEE mode is appropriate when:
 
-- **Absolute Cost Caps** — If a sub-agent hits its delegated budget without a successful output, the CEO instantly kills the process and logs a failure report.
-- **Loop Guards** — Identical error logs appearing 3+ times trigger a kill and escalation to the Manager node for a completely new approach.
-- **Destructive Action Blockers** — Agents cannot delete the core database, alter the root mandate, or exceed the top-level wallet limit under any circumstances.
+- The work is well-defined and the success criteria are unambiguous (tests pass, types compile, no lint errors)
+- The hook layer fully covers the failure modes you care about
+- A human will review outputs after the session, not during it
+- The cost of a missed error is recoverable — a bad commit can be reverted
 
----
+AEE mode is **not** appropriate when:
 
-## 6. Real-World Applications
-
-The AEE Orchestrator is framework-agnostic. It is currently being utilized to manage:
-
-### Roblox Ecosystems
-
-Managing autonomous "Explorer" agents that harvest resources and generate economic value in 3D environments. Kleiber's structured pipeline maps onto the game's agent loop — the Architect defines strategy, Engineers implement Lua scripts and game mechanics, and Validators enforce rule integrity. See [[Case-Studies]] for the full write-up.
-
-### Agentic EuroSong 2026
-
-A large-scale, multi-model pipeline where Kleiber conducts specialized AI services in parallel — **Suno** for audio generation, **Grok** for visual asset generation, and **DevGap** infrastructure for voting and audience interaction. Kleiber's delegate model prevents any single service from becoming a bottleneck while maintaining creative coherence across the full production.
-
-### Enterprise Transformation (129% ROI)
-
-Driving measurable returns by replacing 200-person manual operations teams with a 3-agent autonomous system. The Architect handles workflow design, Engineers implement the automation pipelines, and the Validator enforces SLA compliance — delivering 24h global response times at a fraction of the previous headcount cost.
-
----
-
-## 7. Quick Start: Deploying Your Swarm
-
-```bash
-# Step 1: Enable experimental agent teams
-export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
-
-# Step 2: Add to marketplace
-/plugin marketplace add devgap/kleiber
-
-# Step 3: Install
-/plugin install kleiber@kleiber-marketplace
-
-# Step 4: Execute your mandate
-/kleiber Build [your autonomous feature]
-```
-
----
-
-## 8. The Agentic Leaderboard
-
-The **[Agentic Leaderboard](https://devgap.uk/leaderboard)** at devgap.uk/leaderboard is the live telemetry for this wiki. It tracks the active performance of the DevGap agent swarm in production — proving that 15 humans and 1,000+ agents are actively delivering commerce infrastructure **3–5× faster** while maintaining 24h response times globally.
-
-The leaderboard serves as live proof-of-concept for the architecture described in this wiki.
-
----
-
-## 9. Design Recommendation
-
-> *"To thoroughly test the CEO node's decision-making and delegation mechanics, start with a faster feedback loop like content arbitrage or simple e-commerce. Software generation (SaaS) introduces complex, multi-step debugging environments that might obscure whether the CEO's delegation failed or just the CTO's code failed."*
+- The task requires judgment calls the skill file hasn't anticipated
+- The codebase is in an unstable state (high existing type errors, broken tests)
+- The changes are irreversible (database schema migrations, infrastructure changes)
+- This is the first time running Kleiber on the project — run at least one supervised session first to validate the routing rules and hook configuration
 
 ---
 
 ## Further Reading
 
-- [[Architecture]] — The base Kleiber pipeline this extends
-- [[Agent-Roles]] — The role model this hierarchy scales from
-- [[Hooks]] — The full lifecycle hook specification
-- [[Orchestration-Skill]] — The skill file pattern the CEO Node generates
-- [[Case-Studies]] — The Roblox and Digital Studio implementations
-- [[Skill-File-Pattern]] — The universal SKILL.md schema reference
+- [Architecture](Architecture) — The standard pipeline that AEE mode extends
+- [Hooks](Hooks) — The 5 hooks that serve as the primary safety layer in autonomous mode
+- [Agent-Roles](Agent-Roles) — The roles the CEO Node coordinates
+- [Orchestration-Skill](Orchestration-Skill) — The skill file format, including the AEE Configuration section
