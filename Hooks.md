@@ -6,7 +6,7 @@
 
 ---
 
-## ## Overview
+## Overview
 
 Autonomy is great until an agent breaks production. Kleiber wraps the Claude Code environment in **5 strict lifecycle hooks** that act as enterprise-grade quality gates. Each hook fires at a specific point in the pipeline and can block, redirect, or halt execution.
 
