@@ -1,4 +1,6 @@
 # Orchestration Skill
+![A_kleiber_orchestration_skill_is_a_structured_mark_delpmaspu](https://github.com/user-attachments/assets/eacb344e-28c1-4975-a208-fe35bb4f13d9)
+
 
 > The skill file specification that configures Kleiber's agent pipeline inside Claude Code.
 
